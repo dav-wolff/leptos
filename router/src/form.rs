@@ -119,7 +119,7 @@ where
                 };
 
                 let form_data =
-                    web_sys::FormData::new_with_form(&form).unwrap_throw();
+                    leptos::form::form_data_from_event(&ev).unwrap_throw();
                 if let Some(on_form_data) = on_form_data.clone() {
                     on_form_data(&form_data);
                 }
@@ -347,9 +347,9 @@ fn current_window_origin() -> String {
 }
 
 fn extract_form_attributes(
-    ev: &web_sys::Event,
+    ev: &web_sys::SubmitEvent,
 ) -> Option<(web_sys::HtmlFormElement, String, String, String)> {
-    let submitter = ev.unchecked_ref::<web_sys::SubmitEvent>().submitter();
+    let submitter = ev.submitter();
     match &submitter {
         Some(el) => {
             if let Some(form) = el.dyn_ref::<web_sys::HtmlFormElement>() {
