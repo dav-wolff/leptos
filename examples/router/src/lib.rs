@@ -219,13 +219,13 @@ pub fn Settings() -> impl IntoView {
 
     view! {
         <h1>"Settings"</h1>
-        <Form action="">
+        <Form action="" method="post">
             <fieldset>
                 <legend>"Name"</legend>
                 <input type="text" name="first_name" placeholder="First" />
                 <input type="text" name="last_name" placeholder="Last" />
             </fieldset>
-            <input type="submit" />
+            <input type="submit" name="submit_name" value="submit_value" />
             <p>
                 "This uses the " <code>"<Form/>"</code>
                 " component, which enhances forms by using client-side navigation for "
